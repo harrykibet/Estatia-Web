@@ -9,7 +9,7 @@ The web sign-in panel supports:
 - Google sign-in using GoogleAuthProvider.
 - Apple sign-in using OAuthProvider("apple.com").
 - Email/password sign-in and account creation.
-- Explicit Apple account linking for an already authenticated Firebase user.
+- Explicit Apple and Google credential linking for an already authenticated Firebase user.
 
 The web client does not issue Estatia tokens and does not send raw Apple authorization codes or Apple identity tokens to the Estatia API. The Firebase Authentication SDK exchanges external provider credentials and establishes the Firebase session.
 
@@ -25,7 +25,7 @@ The current web property discovery code still reads public Firestore listings di
 
 ## Account linking
 
-An Apple credential can be linked only while the user is already signed in. The web flow uses Firebase linkWithPopup on the current user, preserving that Firebase UID. Do not merge accounts because the Apple, Google, or email strings happen to match.
+Apple or Google credentials can be linked only while the user is already signed in. The web flow uses Firebase linkWithPopup on the current user, preserving that Firebase UID. This lets an Apple-first user link Google and use the same Firebase account with the existing Android Google sign-in flow. Do not merge accounts because the Apple, Google, or email strings happen to match.
 
 If Firebase reports account-exists-with-different-credential or credential-already-in-use, the user must authenticate to the existing account and explicitly link the provider. The UI displays an actionable, generic message and does not attempt an automatic merge.
 
