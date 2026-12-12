@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import PropertyCard from '@/components/ui/PropertyCard'
+import AuthPanel from '@/components/auth/AuthPanel'
 import { fetchProperties } from '@/services/propertyService'
 import { publicListingErrorKind } from '@/services/publicListingContract.mjs'
 
@@ -75,6 +76,7 @@ export default function Home() {
           <p className="page-copy">
             Browse published property listings with a bounded, privacy-aware data contract.
           </p>
+          <AuthPanel />
         </div>
       </header>
 
