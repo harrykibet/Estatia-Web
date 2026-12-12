@@ -6,7 +6,9 @@ A high-performance, modular, Firebase-powered real estate web application. This 
 
 ## 🚀 Features
 
-- 🔐 Firebase Authentication (Email/Password, Google)
+- 🔐 Firebase Authentication / Google Identity Platform (Apple, Google, Email/Password)
+- 🔗 Explicit provider linking that preserves the existing Firebase UID
+- 🛡️ Public listing discovery remains anonymous; sign-in is optional
 - 📄 Property listing with image galleries
 - 🔍 Search and filtering
 - 📍 Map integration (Google Maps API)git 
@@ -37,3 +39,8 @@ src/
 
 
 
+
+
+## Authentication
+
+The web client uses Firebase Authentication / Google Identity Platform for Apple, Google and email/password sign-in. Apple can be explicitly linked to an already authenticated account; accounts are never merged solely by matching email. See [the web identity setup guide](docs/identity/gip-web-sign-in.md).
