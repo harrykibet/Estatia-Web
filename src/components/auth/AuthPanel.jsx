@@ -49,6 +49,7 @@ export default function AuthPanel() {
       await signInWithPopup(auth, provider)
     } catch (signInError) {
       setError(authErrorMessage(signInError))
+    } finally {
       setBusy(false)
     }
   }
@@ -82,7 +83,8 @@ export default function AuthPanel() {
     setNotice(null)
     try {
       // Explicitly links to the current Firebase UID. Never merge by email.
-      await linkWithPopup(auth.currentUser, appleProvider())
+      const result = await linkWithPopup(auth.currentUser, appleProvider())
+      setUser(result.user)
       setNotice('Apple sign-in is now linked to this Estatia account.')
     } catch (linkError) {
       setError(authErrorMessage(linkError))
