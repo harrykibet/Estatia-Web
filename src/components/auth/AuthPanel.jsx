@@ -40,6 +40,10 @@ export default function AuthPanel() {
     () => Boolean(user?.providerData.some((provider) => provider.providerId === 'apple.com')),
     [user]
   )
+  const googleLinked = useMemo(
+    () => Boolean(user?.providerData.some((provider) => provider.providerId === 'google.com')),
+    [user]
+  )
 
   const runProviderSignIn = async (provider) => {
     setBusy(true)
@@ -93,6 +97,25 @@ export default function AuthPanel() {
     }
   }
 
+  const handleGoogleLink = async () => {
+    if (!auth.currentUser || busy || googleLinked) return
+
+    setBusy(true)
+    setError(null)
+    setNotice(null)
+    try {
+      // Link Google to the current Firebase UID so Android Google sign-in
+      // resolves to this same Estatia account.
+      const result = await linkWithPopup(auth.currentUser, new GoogleAuthProvider())
+      setUser(result.user)
+      setNotice('Google sign-in is now linked to this Estatia account.')
+    } catch (linkError) {
+      setError(authErrorMessage(linkError))
+    } finally {
+      setBusy(false)
+    }
+  }
+
   const handleSignOut = async () => {
     setBusy(true)
     setError(null)
@@ -122,6 +145,11 @@ export default function AuthPanel() {
             {!appleLinked && (
               <button type="button" className="auth-secondary" onClick={handleAppleLink} disabled={busy}>
                 Link Apple
+              </button>
+            )}
+            {!googleLinked && (
+              <button type="button" className="auth-secondary" onClick={handleGoogleLink} disabled={busy}>
+                Link Google
               </button>
             )}
             <button type="button" onClick={handleSignOut} disabled={busy}>
